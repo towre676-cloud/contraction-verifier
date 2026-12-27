@@ -1,0 +1,98 @@
+Sharp Recovery II
+Multivariate decisions, coefficient uncertainty and sharp inverse exponents
+#1   What can be decided
+Consider a polynomial observation F with rational coefficients on a compact rational box K of positive side lengths. Coefficients may vary independently over closed rational intervals. All norms below are maximum norms. A reading has additive errors bounded by εᵢ in each channel. We minimize the worst possible state error over all estimators with values in K.
+!Two experiments
+In the calibrated experiment the estimator knows the realized coefficients. We take the worst risk over those realizations. Two competing inputs must therefore use the same coefficients. In the blind experiment the estimator knows only the coefficient box. Competing explanations of the reading may use different realizations. We call the two tests fixed and blind. Fixed tests also answer the structural question of whether every admissible map is injective.
+For a feasible pair of states and allowed coefficient choices write D for the state distance and G for the output distance before additive noise. Let ω(t) be the largest D with G ≤ t. These maxima exist by compactness. The exact minimax radius for common error ε is
+=R(ε) = ω(2ε) / 2.
+Indeed, the midpoint of the outputs is compatible with both states. Conversely the midpoint of each feasible coordinate range has worst error at most half the largest width. Apply the argument at each calibration in the fixed experiment. Unequal noise simply changes the constraints to individual output gaps ≤ 2εᵢ.
+!Theorem 1    Three exact decisions
+A collision or blind ambiguity is a pair with D > 0 and G = 0. To refute a proposed radius r, impose D > 2r and the channel constraints. To refute a global Hölder inequality, impose the following strict inequality for positive integers p,q and positive rational C.
+=D^q > C G^p.
+Each is an existential real polynomial problem. Absolute values and maxima have finite sign and ordering cases. Real closed field decision procedures therefore decide each question in principle. Every feasible rational-data instance has a real algebraic witness by transfer to the real algebraic numbers. A radius for rational input data is itself real algebraic by projection and compactness. Rational bisection can enclose it without constructing its minimal polynomial.
+The software sets time limits. A positive decision needs successful replay. A failed search or unverified claim supplies no theorem.
+@
+Eliminating uncertainty
+The same inverse question has two different coefficient geometries
+#2   A second formulation for independent verification
+Write the nominal ith output as fᵢ and the uncertain terms as a sum of coefficients δᵢₑ times monomials Mₑ, where |δᵢₑ| ≤ ρᵢₑ. For a proposed pair x,y let Δᵢ be the nominal output difference and define
+=Hᵢ fixed = Σ ρᵢₑ |Mₑ(x) − Mₑ(y)|,
+=Hᵢ blind = Σ ρᵢₑ ( |Mₑ(x)| + |Mₑ(y)| ).
+!Theorem 2    Exact elimination
+In either model the least possible absolute difference in channel i is
+=gᵢ = max(0, |Δᵢ| − Hᵢ).
+A centered interval multiplied by a scalar is a centered interval with radius scaled by the absolute scalar. Summing independent intervals adds their radii, with every intermediate value attained. In the fixed case a single nuisance multiplies a monomial difference. In the blind case two nuisances multiply the two values separately. Taking the distance from zero to the resulting interval proves the claim. Independence across rows makes all minima simultaneously attainable, so the least G is max gᵢ.
+This gives the checker a lower-dimensional decision problem. Search instantiates every nuisance variable. Universal replay removes all of them. The formula does not apply unchanged to correlated coefficients, a shared physical parameter appearing across rows, or an adapted series of observations.
+!A diagnostic for experimental design
+With F(x) = x+a, |a| ≤ 1/4 on [−1,1], the fixed risk is min(1,ε) but the blind risk is min(1,ε+1/4). At ε = 1/8 the second risk is exactly 3/8. Inputs ±3/8 with offsets ∓1/4 give a common reading of zero. The fixed map is injective at every calibration.
+More generally, if every channel has positive uncertainty width at an interior point, continuity makes every sufficiently near state blind-compatible with that point at zero noise. Under independent monomial uncertainties one can choose an interior point with every coordinate nonzero. Thus a blind-identifiable system on such a box must have at least one completely certain channel. This is only a necessary condition. In fact on the open set away from coordinate hyperplanes the certain channels must be locally injective, since nearby uncertain intervals overlap uniformly.
+@
+Optimality by finite curves
+A complete mathematical search principle for compact rational boxes
+#3   From an inverse inequality to a sharp rate
+!Theorem 3    Existence of a finite optimality certificate
+Assume no pair has G = 0 and D > 0 under the chosen experiment. There are positive integers p ≤ q, a positive integer C and two polynomial state curves, with polynomial nuisance curves as needed, satisfying the following conditions. All curve coefficients may be taken real algebraic.
+=D^q ≤ C G^p everywhere,       ord D / ord G = p/q on the curves.
+Orders refer to the first nonzero powers at t = 0 from the right. Curves remain admissible for all sufficiently small positive t. Thus p/q is the sharp inverse exponent and the minimax risk is of order ε^(p/q). The certificate need not minimize C.
+!Proof
+Compactness implies ω(t) tends to zero. Otherwise a limiting pair contradicts separation. The function is positive near zero by continuity along any nontrivial interior segment at one fixed calibration. Its graph is semialgebraic by real quantifier elimination. Semialgebraic growth gives ω(t) ∼ a t^α with a > 0 and rational α > 0. A bounded derivative on the segment gives ω(t) at least a positive multiple of t, so α ≤ 1. Taking α = p/q and enlarging C away from the origin proves the global inequality.
+Consider the semialgebraic set of maximizing pairs with parameter s > 0, D = ω(s), G ≤ s. Take a limit as s decreases to zero and use Nash curve selection there. The resulting analytic arc has s of positive finite order. Along it D has order α times that order, and G has order at least that of s. The global inequality forces equality for the latter. Orders of maximum norms are minima of component orders.
+Truncate each input and nuisance series at the order of G. Polynomial composition preserves every coefficient through that order. A box inequality remains valid on a right neighborhood because its first surviving coefficient has the correct sign, or the truncated coordinate equals the boundary. Shared variables are truncated once. Finally these finite order and sign conditions are polynomial constraints over the rationals. Real closed field transfer supplies algebraic coefficients.
+Conversely any higher exponent fails along these curves. For a direct risk lower bound take t proportional to ε raised to the reciprocal output order, with a sufficiently small constant. The two outputs can then be confused. This completes both directions.
+@
+A fractional family
+The inverse order need not be the reciprocal of an integer
+#4   Cancellation along curved paths
+!Theorem 4    Sharp exponent and leading minimax constant
+Take odd d ≥ 3 and integers l > k ≥ 1. Use 0 ≤ x ≤ 1 and |y| ≤ 1/2. Observe
+=F(x,y) = (x, y^d − x^k y, x^l y),       β = 1 + (d−1)l/k.
+Then the sharp exponent is 1/β and the minimax risk satisfies R(ε) ∼ ε^(1/β) as ε decreases to zero. In particular d = k = 3 and l = 4 give exponent 3/11, while d = 5, k = 3 and l = 5 give 3/23.
+!Global proof
+For a pair (x,y),(u,v) put h = |y−v| and T equal to the output distance. The first channel gives |x−u| ≤ T. If h > 0 set A = (y^d−v^d)/(y−v). The odd-power binomial identity gives A ≥ (h/2)^(d−1). Subtracting channels and applying the mean value theorem on [0,1] gives
+=h |A−x^k| ≤ (1+k/2)T,          h x^l ≤ (1+l/2)T.
+If x^k < h^(d−1)/2^d the first estimate gives h^d ≤ 2^d(1+k/2)T. Otherwise the second gives h^β ≤ 2^(dl/k)(1+l/2)T. Since β > d and h ≤ 1, both imply D^β ≤ B T with B the larger of these constants rounded up by rounding dl/k up inside the power. This also handles h = 0 since |x−u| ≤ 1.
+!Optimality
+Set x = u = t^(d−1), y = t^k and v = −t^k. The middle channel cancels exactly and the third separates by 2t^(k+(d−1)l). The state distance is 2t^k. This proves the exponent and the risk lower bound with constant one.
+For the matching upper constant, consider maximizing pairs at T ≤ 2ε. Then h ≥ 2ε^(1/β) for small ε since |x−u| ≤ 2ε. Thus T = O(h^β). The first estimate gives x^k ≥ (h/2)^(d−1)(1−o(1)). The second gives x tending to zero, hence u also tends to zero. In the third channel the drift |x^l−u^l|/2 is now o(T) since l > 1. Therefore 2ε ≥ (1−o(1)) h^β / 2^(β−1), as required.
+@
+Joint minimax recovery
+How an upstream coefficient error propagates through coupled cubic observations
+#5   Exact risk under calibration uncertainty and additive error
+!Theorem 5    A triangular system with independent linear perturbations
+On [−1,1]^n let each wᵢⱼ ≥ 0 for j < i, with row sums at most one. Offsets bᵢ are known. Each unknown aᵢ satisfies |aᵢ| ≤ ρᵢ. Let εᵢ be the channel error bound.
+=Fᵢ = bᵢ + xᵢ³ + aᵢ xᵢ − Σ wᵢⱼ xⱼ,      cᵢ = εᵢ + Σ wᵢⱼ rⱼ.
+In increasing index order take rᵢ to be the smaller of one and the largest nonnegative root of r³−ρᵢr = cᵢ. Then both the calibrated worst risk and the blind risk equal max rᵢ. The radii are simultaneously sharp.
+!Upper bound
+For two compatible states let s be the half-gap in coordinate i and m its midpoint. Suppose earlier half-gaps are bounded by rⱼ. Even with independent calibrations, the cubic identity and the triangle inequality imply
+=s³ + 3sm² ≤ cᵢ + ρᵢ max(|m|,s).
+If s exceeds the largest root then s² > ρᵢ and s³ > cᵢ + ρᵢs. This is impossible when |m| ≤ s. When |m| > s the term 3sm² alone exceeds ρᵢ|m|. This proves the induction, including clipping by the box.
+!A single calibrated pair attains every coordinate
+Use the states ±r with common reading b. In an unclipped row take aᵢ = −ρᵢ. The positive residual is εᵢ. For a clipped row put z = 1−Σ wᵢⱼ rⱼ. Then 0 ≤ z ≤ ρᵢ+εᵢ. Taking aᵢ = −min(z,ρᵢ) leaves residual between zero and εᵢ. Odd symmetry supplies the negative state with the same calibration. This lower bound already works in the calibrated experiment.
+For (x³+ax, y³−x), |a| ≤ 1/64 and zero measurement error, the two exact radii are 1/8 and 1/2. At a = −1/64 the states ±(1/8,1/2) collide at the origin. An upstream coefficient budget ρ alone therefore produces a downstream error ρ^(1/6) for 0 ≤ ρ ≤ 1.
+@
+Orders under uncertainty
+Which perturbation controls the limiting reconstruction error?
+#6   A rate calculus for co-varying budgets
+Suppose ρᵢ and εᵢ vanish as positive constants times t raised to powers aᵢ and bᵢ respectively. Use infinite order for identically zero budgets. For each nonzero radius let γᵢ be its leading order in t. Use infinite order for a zero radius. Define the minimum over an empty predecessor set as infinity.
+=δᵢ = min(bᵢ, min γⱼ over wᵢⱼ > 0),       γᵢ = min(aᵢ/2, δᵢ/3).
+!Corollary    Exact exponents and tie rule
+The overall risk has order min γᵢ. For finite γᵢ write P and Q for the limiting coefficients of ρᵢ/t^(2γᵢ) and cᵢ/t^(3γᵢ). The leading coefficient of rᵢ is the largest nonnegative root of z³−Pz = Q. In cᵢ all terms of minimum order add. No cancellation is possible.
+To prove this, clipping eventually disappears by induction. Substitute rᵢ = t^γᵢ z in the cubic. The two scaled data tend to finite limits, at least one positive. The largest nonnegative root is continuous there, since it lies on the increasing branch and is simple. A square-root law controls a coefficient-dominated row, a cube-root law controls a noise-dominated row, and the limiting cubic retains both terms at equality.
+For two coupled cubics with unit link, ρ₁ = t, ε₁ = t², ρ₂ = 0 and ε₂ = t, the upstream order is 1/2 and the downstream order is 1/6. With perfect calibration the corresponding orders are 2/3 and 2/9. A design that spends all precision on the second measurement misses the limiting source of uncertainty.
+!Independent numerical enclosure
+The builder uses rational bisection, propagating lower and upper endpoints separately. For a proposed interval [l,h] the checker tests 0 ≤ l ≤ h ≤ 1, l³−ρl ≤ c lower, and either h = 1 or both h² ≥ ρ and h³−ρh ≥ c upper. The h² test is essential. At zero forcing the root zero may coexist with a larger positive root. Monotonicity in forcing and induction prove the enclosure. A singleton is exact. Finite bisection precision does not by itself certify a particular final width after repeated roots.
+@
+Independent replay
+What the executable evidence establishes and what remains trusted
+#7   Verification record
+The public suite contains 18 decision queries, three fractional-family checks, five joint-radius certificates and four polynomial-curve proofs. The checker accepts 30 cases and rejects 12 deliberately corrupted records. It can run without importing the discovery engine. The symbolic family checks instantiate proved templates. They do not mechanize the paper in a proof assistant.
+!An irrational self-intersection
+The map (x,y) ↦ (x², x³−x/2, y) on [−1,1]² has a collision at (±1/√2,0). In any collision the first and third outputs force equal absolute x and equal y. Distinctness then forces opposite nonzero x, hence 2x² = 1. No rational pair can witness this failure. The stored certificate selects two distinct real roots of 2T²−1. The independent checker reconstructs both roots and substitutes the states symbolically.
+!General search and its limits
+Search uses Z3 on explicit real polynomial constraints. For upper bounds cvc5 solves the separately derived eliminated problem. This is solver diversity with a shared request parser. Universal replay requires trusting the second solver. There is no exported formal refutation trace. SymPy handles algebraic substitution and the full polynomial expansions for order checks. An exception, timeout or unknown result supplies no positive certificate.
+A complete ideal enumeration can run through reduced fractions p/q, integer constants C and curve truncation orders L. Each finite curve search uses sign conditions on initial coefficients at the box faces. The first nonzero state and output orders must be in the proposed ratio. Theorem 3 guarantees a finite successful instance with exact real decision oracles. The executable uses a finite schedule with C = 2^L and q ≤ L, which suffices in principle by zero padding and enlarging C. It makes no runtime guarantee. Exact general leading constants and arbitrary parameter correlations are outside this implementation.
+!Mathematical references
+Basu, Pollack and Roy, Algorithms in Real Algebraic Geometry, second edition, 2006. Real closed field decision and semialgebraic projection.
+T. S. Pham, Tangencies and polynomial optimization, Lemma 2.5, arXiv:1902.06041. Semialgebraic growth dichotomy.
+José F. Fernando, On a Nash curve selection lemma through finitely many points, Revista Matemática Iberoamericana 41 (2025), 1201–1252. The single-point Nash curve selection principle suffices here.
