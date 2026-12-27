@@ -1,0 +1,115 @@
+Sharp Recovery III
+Leading constants, shared calibration and formal proofs in arbitrary dimension
+#1   How much information survives a common error?
+Suppose n adjacent sensors report differences between odd powers of successive state coordinates. They all carry a common offset. One extra channel reads the offset. The measurements include independent additive errors of absolute size at most ε, including the reference. For states in the centered unit cube and offset in [−1,1], the exact worst error with unknown offset is
+=R(ε) = min(1, (2nε)^(1/d)),       d positive and odd.
+In a 256-coordinate cubic system the leading constant is eight. At 4,096 coordinates it is the cube root of 8,192. Delete the reference and even perfect readings can leave two distinct states indistinguishable. The number of latent coefficients and where they appear are part of the observation geometry.
+!The experiment
+Let x belong to a compact rational box and θ to a compact rational calibration box. Write F(x,θ) for a polynomial vector. In fixed mode the estimator is told θ and we take its worst calibrated risk. In blind mode it sees the noisy vector alone. All norms are maximum norms, losses measure state error, and estimators can return any point in the state box.
+For two explanations (x,θ) and (y,φ) define D as half the state distance and G as half the noiseless output distance. Impose θ = φ only in fixed mode. Half distances absorb the two factors of two in the optimal recovery formula.
+=R(ε) = max { D : G ≤ ε }.
+The common midpoint of the two output vectors proves the lower bound. Conversely, take the midpoint of each feasible coordinate range. Its worst state error cannot exceed half the largest feasible coordinate width. The state box contains the estimate even if the feasible set is disconnected. Compactness gives attainment. In fixed mode this argument is applied within each calibration.
+!Three different quantitative statements
+A global bound R(ε) ≤ C ε^α does not by itself determine either the best exponent or the leading constant. Here the target is the positive limit K of R(ε)/ε^α. A finite-noise identity is stronger still. The calibration chain has all three. The quintic on page 3 shows why the distinction matters.
+@
+Finite certificates for a limit
+The general polynomial question on rational boxes
+#2   Two inequalities and one curve
+!Theorem 1    Existence and sufficiency
+Assume a state box of positive dimension and nonempty interior, with no pair having G = 0 and D > 0. Then R(ε) ∼ K ε^(p/q) for positive coprime integers p ≤ q and a positive real algebraic K. Put A = K^q. There are integers b ≥ 1, B ≥ 0 such that for all pairs
+=D^q ≤ A G^p + B G^(p+1/b).
+There are admissible right-hand polynomial curves for both explanations on which D and G have positive finite orders i and j, with i/j = p/q. If their leading coefficients are u and v, then u^q = A v^p. The inequality and these equalities alone imply the asserted limit.
+!Proof of existence
+By compactness R tends to zero. Positive-length segments at fixed calibration give R(ε) at least a positive multiple of ε by bounded derivatives. Real quantifier elimination makes its graph semialgebraic over the rationals. The one-variable growth theorem gives the leading power. The unique positive limit is definable over the rationals by its epsilon-delta formula after clearing powers, hence real algebraic.
+Apply growth again to the positive part of R(s)^q/s^p − A. It either vanishes near zero or has positive rational order. Choose 1/b no larger than that order. Away from zero compactness gives a finite global B. Since D ≤ R(G), the desired bound follows, including G = 0.
+Use Nash curve selection on maximizing pairs with parameter s tending to zero. Along the curve D = R(s) and G ≤ s. In fact G/s tends to one, since otherwise D ≤ R(G) contradicts the positive leading limit. Truncate all analytic components through the order of G, preserving their leading differences and the input and calibration box inequalities. A truncated component that loses every inward term can stay on its boundary. Real closed field transfer gives algebraic coefficients satisfying these finite constraints.
+!Proof of sufficiency
+The upper inequality gives the required limsup. For fixed 0 < λ < 1 evaluate the curves at t = (λε/v)^(1/j). Then G ≤ ε for small ε. The normalized lower bound tends to K λ^(p/q). Let λ increase to one. This argument needs no numerical limit extrapolation.
+@
+From proof to extraction
+Finding a candidate and validating the leading coefficient
+#3   Computable tests
+For a rational polynomial curve pair use the first nonzero coefficient of each component difference. The minimum order across channels is the vector order, and the largest absolute coefficient at that order, divided by two, is its leading half-gap. This gives p/q and A by exact arithmetic. To challenge the bound introduce g ≥ 0 satisfying every output difference in absolute value ≤ 2g. For each signed state difference h > 0 test
+=U = h^q − 2^q A g^p > 0,       U^b > (2^q B)^b g^(bp+1).
+The right side of the original inequality increases with g. A violation exists exactly when this polynomial system is feasible for some coordinate and sign. The executable uses rational affine candidate curves, accepts supplied higher polynomial curves, and checks universal bounds with cvc5. Timeouts leave the case unresolved. An exhaustive ideal search would also enumerate algebraic candidates and unbounded orders.
+!Scalar extraction
+For a nonconstant monotone f on [a,b], take d to be the largest first nonzero Taylor order. At each maximizing site s let J be the absolute order-d Taylor coefficient. Then K^d is the largest of 1/J at interior sites and 2^(1−d)/J at boundary sites. For d = 1 minimize |f′| using endpoints and critical points of f′. An interior sign reversal or a constant map gives a collision.
+Indeed, integrate the absolute derivative over a short segment of length 2D. At an order-j site it is asymptotic to j times the absolute Taylor coefficient times distance to the power j−1. The smallest integral occurs on a centered segment, or at the endpoint on a half-line. Divide by two. Compactness of minimizing segments excludes sites of smaller order, since their normalized cost diverges. At order one the mean value theorem gives the same conclusion.
+!A sharp constant that fails globally
+For f(x) = x³−x⁵/4 on [−1,1], with midpoint m and half-width h ≥ 0, the signed half-output gap minus h³−h⁵/4 equals
+=h m² (3 − 5m²/4 − 5h²/2) ≥ 0.
+This follows from m²+h² ≤ 1. Centered pairs attain equality, so K = 1 at exponent 1/3. At h = 1 the gap is 3/4, contradicting the global bound with constant one. Remainder.v proves this failure and an epsilon-delta squeeze for the powered risk.
+@
+Correlated calibration
+An exact identifiability criterion for mixed nonlinear channels
+#4   One latent vector acts on gains and offsets
+Let x and θ range over centered unit cubes of dimensions n and k. For odd positive dᵢ put zᵢ = gᵢ(θ)xᵢ^dᵢ with gᵢ(θ) = aᵢ + Hᵢθ. Assume μᵢ = aᵢ−‖Hᵢ‖₁ > 0. The observation is
+=F(x,θ) = M (z,θ),       M = [P  Q].
+Thus one parameter can perturb many coefficients in many channels simultaneously. In blind mode take L = M. In fixed mode take L = P, drop the latent coordinates of differences and replace the gain variation rows below by zero. Gain minima still use the original H. Write eᵢ for a state coordinate functional on the lifted space, and hᵢ for the extended row (0,Hᵢ) in blind mode.
+!Theorem 2    Separation by row space
+State recovery at zero noise is unique exactly when every eᵢ and hᵢ belongs to the row space of L. The latent vector itself need not be identifiable.
+Sufficiency follows because equal readings force equal z and equal gains. Conversely, a null vector with a nonzero state block can be scaled to a small feasible displacement from zero. Divide the displaced z by the corresponding positive gains and take odd roots to obtain a distinct state. If the null vector changes only latent coordinates but changes some gain, start with a small common nonzero z in that row. Moving along the null vector changes the corresponding state. In fixed mode use the zero calibration and a null vector of P. These constructions prove necessity and yield exact collisions using rational powered states.
+!How to certify a support value
+For any target row t define σ(t) as the maximum of t v over ‖Lv‖∞ ≤ 1. It is finite precisely on the row space. For a proposed maximizing v and signed multiplier w the replay checks
+=‖Lv‖∞ ≤ 1,       wᵀL = t,       t v = ‖w‖₁.
+For any other feasible vector u, t u = wᵀLu ≤ ‖w‖₁, proving optimality. Rational linear programming gives rational witnesses whenever the data are rational and the optimum is finite. The numerical optimizer proposes witnesses. Independent rational arithmetic accepts or rejects them. Redundancy of latent variables requires no matrix inverse.
+@
+Leading constants by duality
+A formula that distinguishes linear channels from higher stationary orders
+#5   The exact mixed-channel coefficient
+!Theorem 3
+Under Theorem 2 let D₀ = max dᵢ. Define the powered coordinate constants by
+=dᵢ > 1      Cᵢ = σ(eᵢ) / μᵢ
+=dᵢ = 1      Cᵢ = max{σ(eᵢ−hᵢ), σ(eᵢ+hᵢ)} / μᵢ.
+Then coordinate i has risk asymptotic to (Cᵢ ε)^(1/dᵢ). The overall exponent is 1/D₀ and K raised to D₀ equals max Cᵢ over the indices with dᵢ = D₀.
+!Upper bounds
+Write v for the difference of the lifted vectors divided by 2ε, omitting the latent block in fixed mode. It is feasible for σ. With x,y denoting just the ith coordinates and d = dᵢ, subtraction gives
+=gᵢ(θ)(x^d−y^d) = 2ε (eᵢ−y^d hᵢ)v.
+For d = 1 the support is convex in y and its maximum over the interval is attained at an endpoint. For d > 1 consider any sequence approaching the worst normalized error. Pass to convergent states and calibrations. Separation forces the limiting states to agree. If the common coordinate is nonzero the derivative stays bounded away from zero, giving O(ε) error. If it is zero, the contribution y^d hᵢv tends uniformly to zero. The odd-power inequality |(x−y)/2|^d ≤ |x^d−y^d|/2 gives the stated limsup.
+!Matching lower bounds
+Choose a maximizing v. Center the two latent vectors at a minimizer of gᵢ moved O(ε) toward zero so both perturbations ±ε v latent fit. In fixed mode keep that minimizer unchanged. For d > 1 take lifted states ±ε v state. Dividing by the two gains and taking odd roots gives the claimed leading value. Other coordinates remain feasible by positivity.
+For d = 1 choose an endpoint s in {−1,1} maximizing σ(eᵢ−s hᵢ). Use common lifted center s(1−cε) times the central gain in row i and zero elsewhere. A fixed c larger than (|eᵢv|+|hᵢv|)/μᵢ leaves room for both perturbations. Then y tends to s and the subtraction identity attains the bound. The maximum over finitely many coordinate risks equals the overall risk.
+@
+A formal dimension test
+A whole family of shared-offset observations
+#6   Exact finite-noise recovery in a chain
+Take x₀ = 0 and an unknown a in [−1,1]. Observe the reference a and n differences xᵢ^d−xᵢ₋₁^d+a, each with its own error bounded by ε. Here n ≥ 1 and d is any positive odd integer.
+!Upper bound
+For two compatible explanations |a−b| ≤ 2ε. The absolute difference of the ith powered states is at most the preceding difference plus 4ε by subtraction. Induction gives at most 4iε. For odd d, expanding opposite offsets around their common midpoint gives
+=|(xᵢ−yᵢ)/2|^d ≤ |xᵢ^d−yᵢ^d|/2 ≤ 2iε.
+!Lower bound
+When 2nε ≤ 1 take xᵢ = (2iε)^(1/d) and yᵢ = −xᵢ. Use offsets −ε and +ε respectively. Every difference channel has magnitude ε and so does the reference. Both states can generate an all-zero reading. At index n the powered half-gap equals 2nε. Above this threshold the same pair at the threshold and the state box give saturation. With known a the same argument gives the smaller powered coefficient n. Removing the reference admits null directions with zᵢ proportional to i and a compensating offset.
+!Formal scope
+Sharp.v proves the odd-power inequality, a universal upper bound and existence of a maximizing pair for every n and odd d in the unsaturated range. The explicit 4,096-state cubic corollary gives powered half-gap 8,192ε. The conversion from maximum half-gap to minimax risk and the saturation argument appear on paper. The Coq proof uses induction with real functions indexed by natural numbers. It does not enumerate 4,096 variables in a nonlinear solver.
+The same file treats F(x,a) = ((2+a)x+a, a) for blind calibration. The threefold upper bound follows by subtraction. Taking x = 1, a = −1, y = 1−6ε/(1+2ε), b = −1+2ε attains half-gap 3ε/(1+2ε) for small errors. The formal limit theorem squeezes the leading coefficient to three. Ignoring the gain variation in this linear row would predict two.
+@
+Fractional inverse orders
+Recovering the constant when separation follows a curved path
+#7   Weighted cancellation
+On 0 ≤ x ≤ 1 and |y| ≤ 1/2 consider the map below with positive coefficients a,b,c,e, odd d ≥ 3 and integers 0 < k < l. Independent channel sign reversals and permutations preserve the output norm.
+=F(x,y) = (a x, b y^d−c x^k y, e x^l y),       N = k+(d−1)l.
+!Theorem 4
+The risk satisfies R(ε) ∼ K ε^(k/N), where
+=K^N = (c/b)^l / e^k.
+For the lower bound set x = (b/c)^(1/k) t^(d−1) and y = ±t^k. The second channel cancels and the remaining half-gap is e (b/c)^(l/k) t^N. Solving for t gives the lower constant. For separation at zero noise, the first channel fixes x. The third then fixes y unless x is zero, in which case the second fixes y.
+!Upper bound
+Take maximizing pairs (x,y),(u,v) at budget ε and put h = |y−v|/2. The first channel gives |x−u| ≤ 2ε/a, negligible compared with the lower bound. Thus h is the maximum half-gap for small ε, and ε = O(h^(N/k)). By compactness and separation h tends to zero. Dividing the second difference by y−v gives
+=|b A − c x^k| ≤ (1+ck/(2a)) ε/h,      A = (y^d−v^d)/(y−v).
+Here A ≥ h^(d−1), and N/k > d. Hence c x^k ≥ b h^(d−1)(1−o(1)). The third channel gives e h x^l ≤ (1+el/(2a)) ε. This forces x and u to zero, making the drift from x^l−u^l of order o(ε) by the mean value theorem. Substitute the improved third-channel estimate e h x^l ≤ ε(1+o(1)) into the preceding lower bound on x. This proves the upper constant.
+!Extraction
+For d = k = 3, l = 4 and (a,b,c,e) = (1,2,3,5), the extractor returns K¹¹ = 81/2000 and exponent 3/11. The checker expands the signed output differences and reduces modulo the polynomial defining (b/c)^(1/k). It validates the family and the contact identity. The upper argument is the theorem above.
+@
+Verification and sources
+Reproducing the claims and interpreting their limits
+#8   Evidence by method
+The package contains eleven mixed-channel records, four polynomial contact records, and three weighted cancellation records. The replay checks those eighteen records, rejects one altered version of each and runs six scalar regressions. The linear support checker uses Python integer fractions and can run without third-party packages. The numerical optimization backend is absent from its trust base.
+!What has been formally checked
+Coq 8.20.1 compiled Sharp.v, Remainder.v and Supports.v. The separate coqchk executable rechecked all three with their dependencies. The proofs use the standard real numbers and their classical assumptions. The first file covers the path and shared-gain examples. The second covers the quintic. The third proves the maxima of six explicit real linear programs for the three-state, two-parameter instance. It is regenerated from the record and compared before compilation.
+For that mixed example the critical coordinate has order five. Its lifted support is one and its minimum gain is 5/2, giving K⁵ = 2/5. The conversion uses Theorem 3 on paper. The proof assistant does not certify the parser, the general asymptotic theorems or the entire software stack.
+!Limits of automation
+A finite collection of contact directions may miss the maximizing curve. The general solver can time out, as it did during quintic exploration. The scalar method and dedicated formal proof handle that case. General algebraic arc enumeration is an existence argument here. No performance claim for arbitrary dense polynomial systems follows from the structured path test. All results concern deterministic bounded errors and a single reading. Latent bounds, the mode of calibration and the loss norm are part of each theorem.
+!References and continuity
+Sharp Recovery II, contraction-verifier, public commit 39626b2c5c0c978dbd46cbfb4bc07229b2bb6e5d. The present paper takes half-distances for both state and output so its coefficients refer directly to the minimax radius.
+Basu, Pollack and Roy, Algorithms in Real Algebraic Geometry, second edition, 2006. Quantifier elimination and transfer over real closed fields.
+T. S. Pham, Tangencies and Polynomial Optimization, arXiv:1902.06041. Growth dichotomy for one-variable semialgebraic functions.
+J. F. Fernando, On a Nash curve selection lemma through finitely many points, Revista Matemática Iberoamericana 41 (2025), 1201–1252, DOI 10.4171/RMI/1554. The proof here uses single-point selection.
